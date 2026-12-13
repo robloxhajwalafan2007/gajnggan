@@ -1,0 +1,8 @@
+local Frame = script.Parent.Parent.Frame
+local UIS = game:GetService("UserInputService")
+
+UIS.InputBegan:Connect(function(inp)
+	if inp.KeyCode == Enum.KeyCode.RightControl then
+	Frame.Visible = not Frame.Visible
+	end
+end)
