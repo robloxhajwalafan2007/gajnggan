@@ -1,0 +1,24 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local frame = script.Parent
+local avatarImage = frame:WaitForChild("ProfilePic")
+local usernameLabel = frame:WaitForChild("PlayerName")
+local accountAgeLabel = frame:WaitForChild("Age")
+
+-- Username (or DisplayName if you prefer)
+usernameLabel.Text = player.Name
+-- usernameLabel.Text = player.DisplayName
+
+-- Account age (in days)
+local ageDays = player.AccountAge
+accountAgeLabel.Text = "Account age: " .. ageDays .. " days"
+
+-- Thumbnail
+local thumbType = Enum.ThumbnailType.HeadShot
+local thumbSize = Enum.ThumbnailSize.Size100x100
+
+local content, isReady = Players:GetUserThumbnailAsync(player.UserId, thumbType, thumbSize)
+if isReady then
+	avatarImage.Image = content
+end
