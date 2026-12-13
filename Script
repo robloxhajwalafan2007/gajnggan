@@ -1,0 +1,47 @@
+
+
+local Players = game:GetService("Players")
+
+local GROUP_ID = 33223852 -- Replace with your Roblox Group ID
+local part = script
+local guiTemplate = part:WaitForChild("Idea") -- Rename to match your ScreenGui
+
+local function checkAndGiveGui(player)
+	-- Wrap IsInGroup in a pcall since it makes a web request that can failfail
+	local success, isInGroup = pcall(function()
+		return player:IsInGroup(GROUP_ID)
+	end)
+
+	if not success then
+		warn("Could not verify group status for " .. player.Name)
+		return
+	end
+
+	-- Stop here if the player is not in the group
+	if not isInGroup then
+		return
+	end
+
+	local playerGui = player:WaitForChild("PlayerGui")
+
+	-- Only add the GUI if they don't already have it
+	if not playerGui:FindFirstChild(guiTemplate.Name) then
+		local clonedGui = guiTemplate:Clone()
+		clonedGui.Parent = playerGui
+	end
+end
+
+-- Check all players currently in the server
+for _, player in ipairs(Players:GetPlayers()) do
+	task.spawn(checkAndGiveGui, player)
+end
+
+-- Check any new players who join later
+Players.PlayerAdded:Connect(function(player)
+	checkAndGiveGui(player)
+
+	-- Re-check when their character respawns (useful if ResetOnSpawn is enabled on the GUI)
+	player.CharacterAdded:Connect(function()
+		checkAndGiveGui(player)
+	end)
+end)
